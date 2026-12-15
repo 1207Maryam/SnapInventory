@@ -29,9 +29,6 @@ def inventory_csv(counts):
     output = io.StringIO()
     writer = csv.writer(output)
     writer.writerow(["category", "count"])
-
-    # TODO 5: Write one [category, count] row for each entry in counts using
-    # writer.writerow. Keep the supplied header above and return statement below.
-    raise NotImplementedError("TODO 5 · Export the inventory in inventory.py")
-
+    for category, count in counts.items():
+        writer.writerow([category, count])
     return output.getvalue()
